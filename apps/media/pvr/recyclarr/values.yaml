@@ -1,52 +1,21 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/library/common/values.schema.json
-controllers:
-  recyclarr:
-    type: cronjob
-    cronjob:
-      schedule: "@daily"
-      successfulJobsHistory: 1
-      failedJobsHistory: 1
-    pod:
-      securityContext:
-        runAsUser: 568
-        runAsGroup: 568
-        runAsNonRoot: true
-        fsGroup: 568
-        fsGroupChangePolicy: OnRootMismatch
-    containers:
-      app:
-        image:
-          repository: ghcr.io/recyclarr/recyclarr
-          tag: 8.8.1
-          pullPolicy: IfNotPresent
-        args:
-          - sync
-        env:
-          COMPlus_EnableDiagnostics: "0"
-          TZ: "America/Chicago"
-        envFrom:
-          - secretRef:
-              name: recyclarr-apikeys
-        securityContext:
-          allowPrivilegeEscalation: false
-          readOnlyRootFilesystem: true
-          capabilities:
-            drop:
-              - ALL
-
+# yaml-language-server: $schema=https://raw.githubusercontent.com/recyclarr/recyclarr/master/charts/recyclarr/values.schema.json
+apiKey:
+  existingSecret: recyclarr-apikey
+  existingSecretKey: apikey
+configs:
+  existingConfigMap: recyclarr-configmap
+settings:
+  content: |
+    server:
+      schedule:
+        cron: "0 0 * * *"
+env:
+  - name: TZ
+    value: America/Chicago
+envFrom:
+  - secretRef:
+      name: recyclarr-servarr-apikeys
 persistence:
-  config:
-    enabled: true
-    existingClaim: recyclarr-config
-    advancedMounts:
-      recyclarr:
-        app:
-          - path: /config
-  config-file:
-    type: configMap
-    name: recyclarr-configmap
-    globalMounts:
-      - path: /config/recyclarr.yml
-        subPath: recyclarr.yml
-        readOnly: true
+  state:
+    existingClaim: recyclarr-state
