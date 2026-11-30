@@ -18,7 +18,9 @@ controllers:
         env:
           TZ: "America/Chicago"
           UN_WEBSERVER_METRICS: true
-          UN_WEBSERVER_LOG_FILE: /logs
+          UN_WEBSERVER_API_KEYS_0_NAME: prometheus
+          UN_WEBSERVER_API_KEYS_0_ROLES_0: metrics
+          UN_WEBSERVER_ROLES_metrics_PERMISSIONS_0: system:metrics:read
           UN_ACTIVITY: true
           UN_SONARR_0_URL: http://sonarr-web.sonarr.svc
           UN_SONARR_0_PATHS_0: /data/staging/torrents/series
@@ -30,7 +32,9 @@ controllers:
           UN_READARR_0_PATHS_0: /data/staging/torrents/books
         envFrom:
           - secretRef:
-              name: unpackerr-apikeys
+              name: unpackerr-servarr-apikeys
+          - secretRef:
+              name: unpackerr-apikey
         securityContext:
           allowPrivilegeEscalation: false
           readOnlyRootFilesystem: true
@@ -50,10 +54,13 @@ serviceMonitor:
     serviceName: unpackerr
     endpoints:
       - port: metrics
+        authorization:
+          type: Bearer
+          credentials:
+            name: unpackerr-apikey
+            key: APIKEY
 
 persistence:
-  logs:
-    type: emptyDir
   media:
     enabled: true
     type: nfs
