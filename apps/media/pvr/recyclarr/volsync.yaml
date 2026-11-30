@@ -30,7 +30,7 @@ kind: ReplicationSource
 metadata:
   name: recyclarr-backblaze
 spec:
-  sourcePVC: recyclarr-config
+  sourcePVC: recyclarr-state
   trigger:
     schedule: "0 0 * * *"
   restic:
@@ -40,9 +40,9 @@ spec:
     repository: recyclarr-volsync-backblaze
     volumeSnapshotClassName: ceph-block
     moverSecurityContext:
-      runAsUser: 568
-      runAsGroup: 568
-      fsGroup: 568
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
     retain:
       daily: 7
     unlock: "13c132b"
@@ -52,7 +52,7 @@ apiVersion: volsync.backube/v1alpha1
 kind: ReplicationDestination
 metadata:
   namespace: recyclarr
-  name: recyclarr-config-dest
+  name: recyclarr-state-dest
 spec:
   trigger:
     manual: restore-once
@@ -63,9 +63,9 @@ spec:
     accessModes: [ReadWriteOnce]
     capacity: 1Gi
     moverSecurityContext:
-      runAsUser: 568
-      runAsGroup: 568
-      fsGroup: 568
+      runAsUser: 1000
+      runAsGroup: 1000
+      fsGroup: 1000
     enableFileDeletion: true
     cleanupCachePVC: true
     cleanupTempPVC: true
@@ -73,13 +73,13 @@ spec:
 apiVersion: v1
 kind: PersistentVolumeClaim
 metadata:
-  name: recyclarr-config
+  name: recyclarr-state
 spec:
   accessModes: [ReadWriteOnce]
   dataSourceRef:
     kind: ReplicationDestination
     apiGroup: volsync.backube
-    name: recyclarr-config-dest
+    name: recyclarr-state-dest
   resources:
     requests:
       storage: 1Gi
