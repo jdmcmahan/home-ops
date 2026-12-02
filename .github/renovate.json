@@ -16,6 +16,28 @@
   },
   "packageRules": [
     {
+      "matchIsBreaking": true,
+      "addLabels": [
+        "breaking"
+      ],
+      "additionalBranchPrefix": "breaking-"
+    },
+    {
+      "description": "zer0ver Docker image tags not covered by Renovate's default isBreaking detection",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchCurrentVersion": "/^v?0\\./",
+      "matchUpdateTypes": [
+        "minor",
+        "patch"
+      ],
+      "addLabels": [
+        "breaking"
+      ],
+      "additionalBranchPrefix": "breaking-"
+    },
+    {
       "matchUpdateTypes": [
         "minor",
         "patch",
@@ -121,5 +143,8 @@
         "{\"releases\":[{\"version\": $string(revision)}]}"
       ]
     }
-  }
+  },
+  "labels": [
+    "{{updateType}}"
+  ]
 }

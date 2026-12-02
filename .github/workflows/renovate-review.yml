@@ -1,0 +1,43 @@
+---
+name: Renovate review
+
+on:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  review:
+    if: >-
+      github.event.pull_request.user.login == 'renovate[bot]' && startsWith(github.head_ref, 'renovate/breaking-')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    permissions:
+      contents: read
+      pull-requests: write
+      id-token: write
+
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          github_token: ${{ github.token }}
+          allowed_bots: renovate[bot]
+          prompt: |
+            Repository ${{ github.repository }}, pull request #${{ github.event.pull_request.number }}.
+            Start with `gh pr view --comments` and `gh pr diff`. If an earlier review
+            comment already covers the same versions (Renovate only rebased), stop
+            without commenting.
+
+            Then follow the instructions in `.github/renovate-review.md` and post the
+            report as one comment with `gh pr comment --body-file`.
+          claude_args: |
+            --model claude-sonnet-5-5
+            --allowedTools "Read,Glob,Grep,WebFetch,WebSearch,Write,Bash(gh pr view:*),Bash(gh pr diff:*),Bash(gh pr comment:*),Bash(gh release list:*),Bash(gh release view:*)"
