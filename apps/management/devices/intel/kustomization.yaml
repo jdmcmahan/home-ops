@@ -10,7 +10,7 @@ resources:
 helmCharts:
   - name: intel-device-plugins-operator
     repo: https://intel.github.io/helm-charts
-    version: 0.37.2
+    version: 0.37.3
     releaseName: intel-device-plugins-operator
     namespace: intel
     valuesInline:
@@ -19,7 +19,7 @@ helmCharts:
           gpu: true
   - name: intel-device-plugins-gpu
     repo: https://intel.github.io/helm-charts
-    version: 0.37.2
+    version: 0.37.3
     releaseName: intel-device-plugins-gpu
     namespace: intel
     valuesInline:
