@@ -5,18 +5,12 @@ kind: Kustomization
 
 resources:
   - "namespace.yaml"
-  - "https://github.com/kubernetes-sigs/node-feature-discovery/deployment/base/nfd-crds?ref=v0.19.0"
-  - "https://github.com/intel/intel-device-plugins-for-kubernetes/deployments/operator/crd?ref=v0.37.0"
+  - "https://github.com/intel/intel-device-plugins-for-kubernetes/deployments/operator/crd?ref=v0.37.3"
 
 helmCharts:
-  - name: node-feature-discovery
-    repo: https://kubernetes-sigs.github.io/node-feature-discovery/charts
-    version: 0.19.0
-    releaseName: node-feature-discovery
-    namespace: intel
   - name: intel-device-plugins-operator
     repo: https://intel.github.io/helm-charts
-    version: 0.37.0
+    version: 0.37.3
     releaseName: intel-device-plugins-operator
     namespace: intel
     valuesInline:
@@ -25,7 +19,7 @@ helmCharts:
           gpu: true
   - name: intel-device-plugins-gpu
     repo: https://intel.github.io/helm-charts
-    version: 0.37.0
+    version: 0.37.3
     releaseName: intel-device-plugins-gpu
     namespace: intel
     valuesInline:
@@ -33,15 +27,3 @@ helmCharts:
       sharedDevNum: 2
       nodeFeatureRule: true
       tolerations: []
-
-patches:
-  - patch: |-
-      apiVersion: deviceplugin.intel.com/v1
-      kind: GpuDevicePlugin
-      metadata:
-        name: gpudeviceplugin-default
-      spec:
-        resourceManager: null
-    target:
-      kind: GpuDevicePlugin
-      name: "gpudeviceplugin-default"

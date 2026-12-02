@@ -1,4 +1,7 @@
 ---
+nfd:
+  enabled: false
+
 driver:
   enabled: false
 

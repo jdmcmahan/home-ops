@@ -3,7 +3,34 @@
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
-  name: unpackerr-apikeys
+  name: unpackerr-apikey
+spec:
+  secretStoreRef:
+    kind: ClusterSecretStore
+    name: default
+  target:
+    creationPolicy: Owner
+  data:
+    - secretKey: UN_WEBSERVER_API_KEYS_0_KEY
+      remoteRef:
+        conversionStrategy: Default
+        decodingStrategy: None
+        metadataPolicy: None
+        key: unpackerr
+        property: apikey
+    - secretKey: APIKEY
+      remoteRef:
+        conversionStrategy: Default
+        decodingStrategy: None
+        metadataPolicy: None
+        key: unpackerr
+        property: apikey
+---
+# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/external-secrets.io/externalsecret_v1.json
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
+  name: unpackerr-servarr-apikeys
 spec:
   secretStoreRef:
     kind: ClusterSecretStore

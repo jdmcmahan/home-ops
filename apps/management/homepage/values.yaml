@@ -1,7 +1,7 @@
 ---
 image:
   repository: ghcr.io/gethomepage/homepage
-  tag: v2.4.0@sha256:643bd0be730d40f69d58028a55d1a896739333e8815786df42bc97f109ecbe61
+  tag: v2.9.0@sha256:3602658d4223dae49366f804315de2144a363caa27b0493f92088d3fefdc0654
 
 enableRbac: true
 

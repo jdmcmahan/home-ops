@@ -6,10 +6,11 @@ controllers:
       main:
         image:
           repository: ghcr.io/immich-app/immich-server
-          tag: v3.2.4
+          tag: v3.4.2
           pullPolicy: IfNotPresent
         env:
           TZ: "America/Chicago"
+          IMMICH_HOST: "0.0.0.0"
           DB_HOSTNAME:
             valueFrom:
               secretKeyRef:

@@ -6,7 +6,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/home-operations/plex
-          tag: 1.43.4@sha256:fdc6fe82bc7d8acd08fc0aa581fcb76722803ba5905e2537135a697347dd6149
+          tag: 1.43.6@sha256:afd4533e19711e14c95f2f39d2fefe73076e4959a130f8bde8bbb048e2ad2821
           pullPolicy: IfNotPresent
         env:
           TZ: "America/Chicago"

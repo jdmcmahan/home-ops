@@ -13,12 +13,12 @@ resources:
 helmCharts:
   - name: prometheus-operator-crds
     repo: https://prometheus-community.github.io/helm-charts
-    version: 32.0.1
+    version: 33.0.2
     releaseName: prometheus-operator-crds
     namespace: prometheus
   - name: kube-prometheus-stack
     repo: https://prometheus-community.github.io/helm-charts
-    version: 91.8.1
+    version: 94.4.0
     releaseName: kube-prometheus-stack
     namespace: prometheus
     valuesFile: values.yaml

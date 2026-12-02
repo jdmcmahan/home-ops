@@ -6,7 +6,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/immichframe/immichframe
-          tag: v1.0.38.0@sha256:ac01a3afffc170d4a8085476302fd7963ad873955f8dda02a47290de9011c562
+          tag: v1.0.40.0@sha256:907902c8be42629ea71b13e5f5b7996d83f2420270e2c404ebf282d2fd00c39a
           pullPolicy: IfNotPresent
         env:
           TZ: "America/Chicago"
@@ -46,4 +46,4 @@ persistence:
     advancedMounts:
       immichframe:
         app:
-          - path: /config
+          - path: /app/Config

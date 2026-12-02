@@ -6,7 +6,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/linuxserver/calibre
-          tag: 9.15.0@sha256:84d3e30e0f0b3bf74260ff3312d4443121f5359387e50691a49a86ea219ed347
+          tag: 9.19.0@sha256:bbf2b494238d83b51e947e9588d03e19053cd74aaa933a7db89f96ed42cc2d43
           pullPolicy: IfNotPresent
         env:
           TZ: "America/Chicago"
@@ -15,7 +15,7 @@ controllers:
       web:
         image:
           repository: ghcr.io/linuxserver/calibre-web
-          tag: 0.6.27@sha256:e7debaaec01a02a9e524d888209c590ab5c77a25546723f9b73a3bd32d946cfc
+          tag: 0.6.27@sha256:4045c08f77e78e6c7f65ce5326186818af39ee54c9f339f71882920f20a92387
           pullPolicy: IfNotPresent
         env:
           TZ: "America/Chicago"

@@ -6,7 +6,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/home-operations/lidarr
-          tag: 3.1.6@sha256:b4c60ae24ff264bcdfd8d5562982d99105c17b82c28a6986498f6fb215b7f42e
+          tag: 3.2.1@sha256:ecbcc0dc629576ccba4af6d54de2fd0ac83b175f3c4fccf3024c44a2d01dbc7f
           pullPolicy: IfNotPresent
         env:
           TZ: "America/Chicago"

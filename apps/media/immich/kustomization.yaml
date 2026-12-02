@@ -11,13 +11,13 @@ resources:
 helmCharts:
   - name: immich
     repo: oci://ghcr.io/immich-app/immich-charts
-    version: 0.13.2
+    version: 0.13.4
     releaseName: immich
     namespace: immich
     valuesFile: values-immich.yaml
   - name: app-template
     repo: https://bjw-s-labs.github.io/helm-charts
-    version: 5.2.1
+    version: 5.3.0
     releaseName: immichframe
     namespace: immich
     valuesFile: values-immichframe.yaml
