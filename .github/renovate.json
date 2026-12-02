@@ -43,7 +43,8 @@
     },
     {
       "matchSourceUrls": [
-        "https://github.com/intel/helm-charts"
+        "https://github.com/intel/helm-charts",
+        "https://github.com/intel/intel-device-plugins-for-kubernetes"
       ],
       "groupName": "intel"
     },
