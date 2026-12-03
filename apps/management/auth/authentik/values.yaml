@@ -31,6 +31,11 @@ global:
         name: authentik-smtp
 
 server:
+  replicas: 2
+  pdb:
+    enabled: true
+    maxUnavailable: 1
+
   route:
     main:
       enabled: true
@@ -45,6 +50,12 @@ server:
     enabled: true
   serviceMonitor:
     enabled: true
+
+worker:
+  replicas: 2
+  pdb:
+    enabled: true
+    maxUnavailable: 1
 
 authentik:
   email:
