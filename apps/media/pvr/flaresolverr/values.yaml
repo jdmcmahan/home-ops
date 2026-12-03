@@ -5,8 +5,8 @@ controllers:
     containers:
       app:
         image:
-          repository: 21hsmw/flaresolverr
-          tag: nodriver@sha256:dca8cda5852b04e6142752fc044c9845eb536353ea6f8b7bb58b4ff9419538fa
+          repository: ghcr.io/flaresolverr/flaresolverr
+          tag: v3.5.2@sha256:c80ae007ce2ccdcd217a12426e4f039ef763ff90738c808d38810c3e59323767
           pullPolicy: IfNotPresent
         env:
           TZ: "America/Chicago"
