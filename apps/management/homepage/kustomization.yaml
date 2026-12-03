@@ -10,7 +10,7 @@ resources:
 
 helmCharts:
   - name: homepage
-    repo: http://jameswynn.github.io/helm-charts
+    repo: https://jameswynn.github.io/helm-charts
     version: 2.1.0
     releaseName: homepage
     namespace: homepage
