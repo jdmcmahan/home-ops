@@ -60,7 +60,7 @@ envFrom:
   - secretRef:
       name: sonarr-apikey
   - secretRef:
-      name: unifi-credentials
+      name: unifi-apikey
 
 persistence:
   logs:
@@ -238,8 +238,7 @@ config:
                     widget:
                       type: unifi
                       url: https://192.168.0.1
-                      username: {{HOMEPAGE_VAR_UNIFI_USER}}
-                      password: {{HOMEPAGE_VAR_UNIFI_PASS}}
+                      key: {{HOMEPAGE_VAR_UNIFI_APIKEY}}
             - Storage:
                 - Rook Ceph:
                     icon: ceph.svg
