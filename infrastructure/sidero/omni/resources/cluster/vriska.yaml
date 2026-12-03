@@ -165,6 +165,13 @@ patches:
       machine:
         network:
           hostname: spidermom
+  - name: ai-workload
+    inline:
+      machine:
+        nodeLabels:
+          mcmahan.io/workload: ai
+        nodeTaints:
+          mcmahan.io/workload: ai:PreferNoSchedule
   - name: limit-ephemeral-volume
     inline: |
       apiVersion: v1alpha1

@@ -6,7 +6,8 @@
   ],
   "kubernetes": {
     "managerFilePatterns": [
-      "/deployment\\.ya?ml$/"
+      "/deployment\\.ya?ml$/",
+      "/cronjob\\.ya?ml$/"
     ]
   },
   "helm-values": {

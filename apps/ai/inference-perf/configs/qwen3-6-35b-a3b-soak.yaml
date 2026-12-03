@@ -1,0 +1,44 @@
+---
+api:
+  type: completion
+  streaming: true
+server:
+  type: vllm
+  model_name: qwen3.6-35b-a3b
+  base_url: http://qwen3-6-35b-a3b.llmkube-system.svc.cluster.local:8080
+  ignore_eos: true
+tokenizer:
+  pretrained_model_name_or_path: Qwen/Qwen3.6-35B-A3B
+data:
+  type: random
+  input_distribution:
+    min: 8192
+    max: 32768
+    mean: 16384
+    std_dev: 4096
+    total_count: 32
+  output_distribution:
+    min: 512
+    max: 512
+    mean: 512
+    std_dev: 0
+    total_count: 32
+load:
+  type: concurrent
+  num_workers: 4
+  request_timeout: 1800
+  stages:
+    - concurrency_level: 2
+      num_requests: 24
+report:
+  request_lifecycle:
+    summary: true
+    per_stage: true
+    per_request: false
+storage:
+  local_storage:
+    path: /reports/qwen3-6-35b-a3b-soak-{timestamp}
+observability:
+  metrics:
+    port: 9464
+    linger_seconds: 30
