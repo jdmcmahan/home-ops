@@ -21,12 +21,16 @@ spec:
   replicas: 1
   modelRef: qwen3.6-35b-a3b
   runtime: llamacpp
+  priority: high
   moeCPUOffload: true
+  contextSize: 131072
+  parallelSlots: 2
   resources:
-    hostMemory: "24Gi"
+    cpu: "6"
+    hostMemory: "27Gi"
   extraArgs:
-    - --load-mode
-    - none
     - --reasoning-preserve
+    - --cache-ram
+    - "4096"
   endpoint:
     port: 8080
