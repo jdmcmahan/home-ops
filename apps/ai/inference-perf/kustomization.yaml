@@ -10,5 +10,5 @@ resources:
 configMapGenerator:
   - name: inference-perf-config
     files:
-      - configs/qwen3-6-35b-a3b-perf.yaml
-      - configs/qwen3-6-35b-a3b-soak.yaml
+      - configs/qwen4-35b-a3b-perf.yaml
+      - configs/qwen4-35b-a3b-soak.yaml
