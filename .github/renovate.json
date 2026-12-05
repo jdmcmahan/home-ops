@@ -7,7 +7,8 @@
   "kubernetes": {
     "managerFilePatterns": [
       "/deployment\\.ya?ml$/",
-      "/cronjob\\.ya?ml$/"
+      "/cronjob\\.ya?ml$/",
+      "/llmkube-system/models/.+\\.ya?ml$/"
     ]
   },
   "helm-values": {
@@ -76,6 +77,19 @@
         "https://github.com/kubernetes-sigs/node-feature-discovery"
       ],
       "groupName": "nfd"
+    },
+    {
+      "description": "llama.cpp server images",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "ghcr.io/ggml-org/llama.cpp"
+      ],
+      "versioning": "regex:^server-cuda12-b(?<major>\\d+)$",
+      "schedule": [
+        "before 6am on monday"
+      ]
     },
     {
       "matchPackageNames": [
