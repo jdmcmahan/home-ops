@@ -29,7 +29,7 @@ spec:
   tensorOverrides:
     - per_layer_token_embd=CPU
   contextSize: 131072
-  parallelSlots: 2
+  parallelSlots: 1
   resources:
     cpu: "6"
     hostMemory: "27Gi"
