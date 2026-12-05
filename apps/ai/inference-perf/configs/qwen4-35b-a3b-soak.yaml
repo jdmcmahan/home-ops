@@ -8,7 +8,7 @@ server:
   base_url: http://qwen4-35b-a3b.llmkube-system.svc.cluster.local:8080
   ignore_eos: true
 tokenizer:
-  pretrained_model_name_or_path: Qwen/Qwen4-35B-A3B
+  pretrained_model_name_or_path: Qwen/Qwen3.6-35B-A3B
 data:
   type: random
   input_distribution:
