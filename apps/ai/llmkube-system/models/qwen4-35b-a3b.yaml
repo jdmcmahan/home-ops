@@ -30,6 +30,8 @@ spec:
     - per_layer_token_embd=CPU
   contextSize: 131072
   parallelSlots: 1
+  cacheTypeK: q8_0
+  cacheTypeV: q8_0
   resources:
     cpu: "6"
     hostMemory: "27Gi"
