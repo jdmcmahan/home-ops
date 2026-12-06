@@ -1,0 +1,31 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/cloudnative-pg/charts/main/charts/cluster/values.schema.json
+apiVersion: postgresql.cnpg.io/v1
+kind: Cluster
+metadata:
+  name: bb-cluster
+spec:
+  instances: 2
+  enablePDB: false
+
+  storage:
+    storageClass: ceph-block
+    size: 5Gi
+
+  postgresql:
+    synchronous:
+      method: any
+      number: 1
+      dataDurability: preferred
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: bb-cluster
+spec:
+  selector:
+    matchLabels:
+      cnpg.io/cluster: bb-cluster
+      cnpg.io/podRole: instance
+  podMetricsEndpoints:
+    - port: metrics

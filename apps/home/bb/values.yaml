@@ -1,0 +1,64 @@
+---
+# yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/main/charts/library/common/values.schema.json
+defaultPodOptions:
+  imagePullSecrets:
+    - name: bb-ghcr
+
+controllers:
+  bb:
+    containers:
+      app:
+        image:
+          repository: ghcr.io/jdmcmahan/bb
+          tag: latest
+          pullPolicy: Always
+        env:
+          DATABASE_URL:
+            valueFrom:
+              secretKeyRef:
+                name: bb-cluster-app
+                key: uri
+          TRUSTED_PROXIES: "10.244.0.0/16"
+        envFrom:
+          - secretRef:
+              name: bb-app
+        probes:
+          liveness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /healthz
+                port: 8080
+          readiness:
+            enabled: true
+            custom: true
+            spec:
+              httpGet:
+                path: /readyz
+                port: 8080
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: true
+          capabilities:
+            drop: ["ALL"]
+
+service:
+  web:
+    enabled: true
+    controller: bb
+    ports:
+      http:
+        port: 8080
+
+route:
+  bb:
+    hostnames: ["bb.mcmahan.io"]
+    parentRefs:
+      - name: local
+        namespace: traefik
+        sectionName: websecure
+    rules:
+      - backendRefs:
+          - identifier: web
+            port: 8080
