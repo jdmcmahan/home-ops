@@ -32,9 +32,6 @@ spec:
   parallelSlots: 1
   cacheTypeK: q8_0
   cacheTypeV: q8_0
-  speculativeDecoding:
-    type: mtp
-    nDraftMax: 2
   resources:
     cpu: "6"
     hostMemory: "27Gi"
