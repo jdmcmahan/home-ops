@@ -11,13 +11,13 @@ spec:
       inferenceServiceRef:
         name: qwen4-35b-a3b
       timeout: 120s
-    - name: elsa-qwen3-8-27b
-      displayName: Qwen3.8-27B
+    - name: elsa-qwen4-35b-a3b
+      displayName: Qwen4-35B-A3B (Elsa)
       tier: local
       external:
         provider: openai
         url: http://elsa.mcmahan.io:8888
-        model: unsloth/Qwen3.8-27B-GGUF
+        model: unsloth/Qwen4-35B-A3B-GGUF
         credentialsSecretRef:
           name: elsa-credentials
       timeout: 180s
