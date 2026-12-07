@@ -47,6 +47,6 @@ spec:
     - --lazy-mode
     - "on"
     - --moe-cache-mib
-    - "2400"
+    - "2800"
   endpoint:
     port: 8080
