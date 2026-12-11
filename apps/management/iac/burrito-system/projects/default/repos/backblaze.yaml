@@ -127,3 +127,17 @@ spec:
   path: "photos"
   runHistoryPolicy:
     runs: 1
+---
+apiVersion: config.terraform.padok.cloud/v1alpha1
+kind: TerraformLayer
+metadata:
+  name: backblaze-cnpg
+  namespace: burrito-project-default
+spec:
+  branch: "main"
+  repository:
+    name: backblaze
+    namespace: burrito-project-default
+  path: "cnpg"
+  runHistoryPolicy:
+    runs: 1
