@@ -155,7 +155,7 @@ grafana:
       cloudnative-pg:
         # renovate: depName="CloudNativePG"
         gnetId: 20417
-        revision: 4
+        revision: 5
         datasource: Prometheus
       pvr:
         url: https://raw.githubusercontent.com/Kariton/exportarr/master/examples/grafana/dashboard2.json
