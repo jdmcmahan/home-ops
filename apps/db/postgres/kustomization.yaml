@@ -10,3 +10,8 @@ helmCharts:
     releaseName: cloudnative-pg
     namespace: postgres
     valuesFile: values.yaml
+  - name: plugin-barman-cloud
+    repo: https://cloudnative-pg.github.io/charts
+    version: 0.9.0
+    releaseName: plugin-barman-cloud
+    namespace: postgres
