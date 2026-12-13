@@ -70,3 +70,11 @@ Write exactly one Markdown report in this shape, omitting empty sections:
 
 When citing github.com URLs, use the host `redirect.github.com` so the linked issues
 and releases do not get a backlink.
+
+GitHub turns any bare `#123`, `GH-123` or `owner/repo#123` in the comment into a link
+or a cross-reference, and the bare forms point at this repository instead of the
+upstream project. Never write an issue or pull request reference bare, including
+in text quoted from release notes. Write it as a Markdown link through
+`redirect.github.com` with the bare number as its text, for example
+`[#123](https://redirect.github.com/owner/repo/pull/123)`. Likewise, write an
+`@username` from upstream as `@&#8203;username` so the person is not notified.
