@@ -6,8 +6,8 @@ controllers:
       securityContext:
         runAsNonRoot: true
         runAsUser: 65534
-        runAsGroup: 979
-        fsGroup: 979
+        runAsGroup: 65534
+        fsGroup: 65534
         fsGroupChangePolicy: "OnRootMismatch"
         seccompProfile:
           type: RuntimeDefault
