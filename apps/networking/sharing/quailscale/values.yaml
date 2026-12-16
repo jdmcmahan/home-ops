@@ -4,6 +4,9 @@ controllers:
   quailscale:
     pod:
       securityContext:
+        runAsNonRoot: true
+        runAsUser: 65534
+        runAsGroup: 979
         fsGroup: 979
         fsGroupChangePolicy: "OnRootMismatch"
         seccompProfile:
@@ -31,8 +34,6 @@ controllers:
           capabilities:
             drop:
               - ALL
-            add:
-              - SETGID
         resources:
           requests:
             cpu: 10m
