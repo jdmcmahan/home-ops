@@ -15,7 +15,7 @@ helmCharts:
     releaseName: rook-release
     namespace: rook-ceph
     valuesInline:
-      enableDiscoveryDaemon: true
+      enableDiscoveryDaemon: false
       monitoring:
         enabled: true
       csi:
