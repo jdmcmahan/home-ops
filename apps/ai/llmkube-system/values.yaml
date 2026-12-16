@@ -20,21 +20,6 @@ grafana:
     operator:
       enabled: false
 
-networkPolicies:
-  enabled: true
-  metricsScrapeNamespaces:
-    - prometheus
-
-networkIsolation:
-  defaultMode: IngressOnly
-  allowedIngress:
-    - namespaceSelector:
-        matchLabels:
-          kubernetes.io/metadata.name: inference-perf
-      podSelector:
-        matchLabels:
-          app.kubernetes.io/name: inference-perf
-
 modelCache:
   enabled: true
   size: 120Gi
