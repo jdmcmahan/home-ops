@@ -1,27 +1,30 @@
 ---
 kind: Cluster
 name: vriska
+locked: true
 kubernetes:
   version: v1.37.4
 talos:
   version: v1.14.8
+  configContract: v1.14
 features:
   enableWorkloadProxy: true
   backupConfiguration:
     interval: 24h
 patches:
-  - name: control-plane-workers
-    inline:
-      cluster:
-        allowSchedulingOnControlPlanes: true
-  - name: cilium-override
-    file: patches/cilium-override.yaml
+  - name: contract-defaults
+    file: patches/contract-defaults.yaml
 ---
 kind: ControlPlane
 machines:
   - 4c4c4544-004a-4310-8042-b4c04f365132
   - 4c4c4544-0043-4210-8035-b4c04f365132
   - 4c4c4544-0039-4a10-8048-b9c04f305432
+patches:
+  - name: control-plane-workers
+    file: patches/control-plane-workers.yaml
+  - name: cilium-override
+    file: patches/cilium-override.yaml
 ---
 kind: Workers
 name: storage
@@ -41,10 +44,11 @@ install:
   disk: /dev/nvme0n1
 patches:
   - name: hostname
-    inline:
-      machine:
-        network:
-          hostname: vision-eightfold
+    inline: |
+      apiVersion: v1alpha1
+      kind: HostnameConfig
+      auto: "off"
+      hostname: vision-eightfold
   - name: kexec-disable
     file: patches/kexec-disable.yaml
   - name: gc-threshold
@@ -61,10 +65,11 @@ install:
   disk: /dev/nvme0n1
 patches:
   - name: hostname
-    inline:
-      machine:
-        network:
-          hostname: psychic-manipulation
+    inline: |
+      apiVersion: v1alpha1
+      kind: HostnameConfig
+      auto: "off"
+      hostname: psychic-manipulation
   - name: kexec-disable
     file: patches/kexec-disable.yaml
   - name: gc-threshold
@@ -81,10 +86,11 @@ install:
   disk: /dev/nvme0n1
 patches:
   - name: hostname
-    inline:
-      machine:
-        network:
-          hostname: enviable-cerulean-swill
+    inline: |
+      apiVersion: v1alpha1
+      kind: HostnameConfig
+      auto: "off"
+      hostname: enviable-cerulean-swill
   - name: kexec-disable
     file: patches/kexec-disable.yaml
   - name: gc-threshold
@@ -101,10 +107,11 @@ install:
   disk: /dev/nvme0n1
 patches:
   - name: hostname
-    inline:
-      machine:
-        network:
-          hostname: magic-8-balls
+    inline: |
+      apiVersion: v1alpha1
+      kind: HostnameConfig
+      auto: "off"
+      hostname: magic-8-balls
   - name: kexec-disable
     file: patches/kexec-disable.yaml
   - name: gc-threshold
@@ -121,10 +128,11 @@ install:
   disk: /dev/nvme0n1
 patches:
   - name: hostname
-    inline:
-      machine:
-        network:
-          hostname: omniscient-cue-ball
+    inline: |
+      apiVersion: v1alpha1
+      kind: HostnameConfig
+      auto: "off"
+      hostname: omniscient-cue-ball
   - name: kexec-disable
     file: patches/kexec-disable.yaml
   - name: gc-threshold
@@ -141,10 +149,11 @@ install:
   disk: /dev/nvme0n1
 patches:
   - name: hostname
-    inline:
-      machine:
-        network:
-          hostname: flourite-octet
+    inline: |
+      apiVersion: v1alpha1
+      kind: HostnameConfig
+      auto: "off"
+      hostname: flourite-octet
   - name: kexec-disable
     file: patches/kexec-disable.yaml
   - name: gc-threshold
@@ -161,17 +170,19 @@ install:
   disk: /dev/nvme0n1
 patches:
   - name: hostname
-    inline:
-      machine:
-        network:
-          hostname: spidermom
+    inline: |
+      apiVersion: v1alpha1
+      kind: HostnameConfig
+      auto: "off"
+      hostname: spidermom
   - name: ai-workload
-    inline:
-      machine:
-        nodeLabels:
-          mcmahan.io/workload: ai
-        nodeTaints:
-          mcmahan.io/workload: ai:PreferNoSchedule
+    inline: |
+      apiVersion: v1alpha1
+      kind: KubeNodeConfig
+      labels:
+        mcmahan.io/workload: ai
+      taints:
+        mcmahan.io/workload: ai:PreferNoSchedule
   - name: limit-ephemeral-volume
     inline: |
       apiVersion: v1alpha1
@@ -190,11 +201,10 @@ patches:
         minSize: 240GiB
         maxSize: 480GiB
   - name: miroir-lvm
-    inline:
-      machine:
-        kernel:
-          modules:
-            - name: dm_thin_pool
+    inline: |
+      apiVersion: v1alpha1
+      kind: KernelModuleConfig
+      name: dm_thin_pool
   - name: nvidia
     file: patches/nvidia.yaml
 systemExtensions:
