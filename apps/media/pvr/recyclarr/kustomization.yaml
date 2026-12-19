@@ -11,7 +11,7 @@ resources:
 helmCharts:
   - name: recyclarr
     repo: oci://ghcr.io/recyclarr/charts
-    version: 9.1.0
+    version: 9.2.0
     releaseName: recyclarr
     namespace: recyclarr
     valuesFile: values.yaml
