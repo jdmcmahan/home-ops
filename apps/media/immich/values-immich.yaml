@@ -42,6 +42,13 @@ immich:
 valkey:
   enabled: true
 
+server:
+  controllers:
+    main:
+      rollingUpdate:
+        maxSurge: 0
+        maxUnavailable: 1
+
 route:
   immich:
     hostnames: ["immich.mcmahan.io"]
