@@ -6,7 +6,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/immich-app/immich-server
-          tag: v3.4.3
+          tag: v4.0.0
           pullPolicy: IfNotPresent
         env:
           TZ: "America/Chicago"
@@ -41,6 +41,13 @@ immich:
 
 valkey:
   enabled: true
+
+server:
+  controllers:
+    main:
+      rollingUpdate:
+        maxSurge: 0
+        maxUnavailable: 1
 
 route:
   immich:
