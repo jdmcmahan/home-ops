@@ -55,7 +55,7 @@ route:
   bb:
     hostnames: ["bb.mcmahan.io"]
     parentRefs:
-      - name: local
+      - name: remote
         namespace: traefik
         sectionName: websecure
     rules:
