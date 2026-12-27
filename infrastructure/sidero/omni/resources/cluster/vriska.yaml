@@ -2,7 +2,7 @@
 kind: Cluster
 name: vriska
 kubernetes:
-  version: v1.37.4
+  version: v1.38.0
 talos:
   version: v1.15.0
   configContract: v1.14
