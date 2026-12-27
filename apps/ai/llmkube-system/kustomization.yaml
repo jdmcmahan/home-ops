@@ -5,7 +5,6 @@ kind: Kustomization
 
 resources:
   - models/elsa-credentials.yaml
-  - models/qwen4-35b-a3b.yaml
   - models/router.yaml
   - route.yaml
 

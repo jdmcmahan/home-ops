@@ -21,6 +21,4 @@ grafana:
       enabled: false
 
 modelCache:
-  enabled: true
-  size: 120Gi
-  storageClass: miroir-local
+  enabled: false
