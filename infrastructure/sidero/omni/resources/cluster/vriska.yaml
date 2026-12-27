@@ -1,7 +1,6 @@
 ---
 kind: Cluster
 name: vriska
-locked: true
 kubernetes:
   version: v1.37.4
 talos:
