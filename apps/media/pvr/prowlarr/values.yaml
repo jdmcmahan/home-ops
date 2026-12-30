@@ -38,7 +38,6 @@ service:
   web:
     enabled: true
     controller: prowlarr
-    type: LoadBalancer
     ports:
       http:
         port: 80
@@ -64,7 +63,10 @@ route:
         sectionName: websecure
     rules:
       - matches:
-          - headers:
+          - path:
+              type: PathPrefix
+              value: /api
+            headers:
               - name: X-Api-Key
                 type: RegularExpression
                 value: ".+"
