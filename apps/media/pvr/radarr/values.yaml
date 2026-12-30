@@ -12,6 +12,7 @@ controllers:
           TZ: "America/Chicago"
           RADARR__AUTH__METHOD: Oidc
           RADARR__AUTH__OIDCAUTHORITY: https://auth.mcmahan.io/application/o/radarr/
+          RADARR__AUTH__OIDCPROVIDERNAME: authentik
           RADARR__SERVER__TRUSTEDNETWORKS: 10.244.0.0/16
         envFrom:
           - secretRef:
