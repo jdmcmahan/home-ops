@@ -10,9 +10,14 @@ controllers:
           pullPolicy: IfNotPresent
         env:
           TZ: "America/Chicago"
+          SONARR__AUTH__METHOD: Oidc
+          SONARR__AUTH__OIDCAUTHORITY: https://auth.mcmahan.io/application/o/sonarr/
+          SONARR__SERVER__TRUSTEDNETWORKS: 10.244.0.0/16
         envFrom:
           - secretRef:
               name: sonarr-apikey
+          - secretRef:
+              name: sonarr-oidc
       metrics:
         image:
           repository: ghcr.io/onedr0p/exportarr
@@ -57,21 +62,7 @@ route:
         namespace: traefik
         sectionName: websecure
     rules:
-      - matches:
-          - headers:
-              - name: X-Api-Key
-                type: RegularExpression
-                value: ".+"
-        backendRefs:
-          - identifier: web
-            port: 80
-      - filters:
-          - type: ExtensionRef
-            extensionRef:
-              group: traefik.io
-              kind: Middleware
-              name: "forward-auth"
-        backendRefs:
+      - backendRefs:
           - identifier: web
             port: 80
 
