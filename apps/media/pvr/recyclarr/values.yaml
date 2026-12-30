@@ -3,6 +3,15 @@
 apiKey:
   existingSecret: recyclarr-apikey
   existingSecretKey: apikey
+auth:
+  oidc:
+    issuer: https://auth.mcmahan.io/application/o/recyclarr/
+    clientId:
+      existingSecret: recyclarr-oidc
+    clientSecret:
+      existingSecret: recyclarr-oidc
+    redirectUrl: https://recyclarr.mcmahan.io/auth/oidc/callback
+    autoRedirect: true
 configs:
   existingConfigMap: recyclarr-configmap
 settings:
@@ -19,3 +28,10 @@ envFrom:
 persistence:
   state:
     existingClaim: recyclarr-state
+httpRoute:
+  enabled: true
+  hostnames: ["recyclarr.mcmahan.io"]
+  parentRefs:
+    - name: local
+      namespace: traefik
+      sectionName: websecure

@@ -6,6 +6,7 @@ kind: Kustomization
 resources:
   - apikeys.yaml
   - configmap.yaml
+  - oidc.yaml
   - volsync.yaml
 
 helmCharts:
