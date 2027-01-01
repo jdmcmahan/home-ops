@@ -22,6 +22,7 @@ controllers:
           PUBLIC_URL: "https://bb.mcmahan.io"
           OIDC_ISSUER_URL: "https://auth.mcmahan.io/application/o/bb/"
           OIDC_NAME: "authentik"
+          PASSWORD_SIGNUP: "false"
         envFrom:
           - secretRef:
               name: bb-app
