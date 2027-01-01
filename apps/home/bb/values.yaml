@@ -10,8 +10,8 @@ controllers:
       app:
         image:
           repository: ghcr.io/jdmcmahan/bb
-          tag: latest
-          pullPolicy: Always
+          tag: 0.2.0@sha256:c5b8a9d3f950c8de3dc6a30d3a36dcb758879b93fcea852205a2a5e08617b18d
+          pullPolicy: IfNotPresent
         env:
           DATABASE_URL:
             valueFrom:
