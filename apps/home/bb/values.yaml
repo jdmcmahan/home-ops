@@ -19,9 +19,14 @@ controllers:
                 name: bb-cluster-app
                 key: uri
           TRUSTED_PROXIES: "10.244.0.0/16"
+          PUBLIC_URL: "https://bb.mcmahan.io"
+          OIDC_ISSUER_URL: "https://auth.mcmahan.io/application/o/bb/"
+          OIDC_NAME: "authentik"
         envFrom:
           - secretRef:
               name: bb-app
+          - secretRef:
+              name: bb-oidc
         probes:
           liveness:
             enabled: true
