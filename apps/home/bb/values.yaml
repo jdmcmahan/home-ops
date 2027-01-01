@@ -10,7 +10,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/jdmcmahan/bb
-          tag: 0.2.0@sha256:c5b8a9d3f950c8de3dc6a30d3a36dcb758879b93fcea852205a2a5e08617b18d
+          tag: 0.3.0@sha256:25a02d178d1d4ba3e0ac0879ec5f3e2087dd2d37b0afe74c3e84be5744c60ef3
           pullPolicy: IfNotPresent
         env:
           DATABASE_URL:
